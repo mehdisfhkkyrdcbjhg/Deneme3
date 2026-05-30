@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Sana Bir Mektup Var</title>
+
+<!-- ROMANTİK EL YAZISI FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(270deg, #ffe6f0, #f3e8ff, #e8f0ff);
+    background-size:600% 600%;
+    animation:bgMove 20s ease infinite;
+    font-family:'Dancing Script', cursive;
+    text-align:center;
+    overflow:hidden;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* UÇAN KALPLER */
+.floating{
+    position:absolute;
+    bottom:-40px;
+    font-size:18px;
+    opacity:0.12;
+    animation:floatUp linear infinite;
+    pointer-events:none;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0);opacity:0;}
+    10%{opacity:0.12;}
+    to{transform:translateY(-110vh);opacity:0;}
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    background: rgba(255,255,255,0.9);
+    padding: 32px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    cursor: pointer;
+    color:#444;
+}
+
+.title{font-size:26px;margin-bottom:10px;}
+.heart{font-size:28px;margin-bottom:10px;}
+.name{font-size:20px;margin-bottom:20px;}
+.hint{font-size:14px;color:#666;margin-top:10px;}
+
+/* ZARF */
+.envelope{
+    position:relative;
+    width:140px;
+    height:90px;
+    margin:auto;
+}
+.body{
+    width:100%;
+    height:100%;
+    background:#f7f7f7;
+    border:2px solid #ddd;
+    border-radius:4px;
+}
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:70px solid transparent;
+    border-right:70px solid transparent;
+    border-bottom:50px solid #e6e6e6;
+    transform-origin:top;
+    transition:transform .8s;
+}
+.envelope.open .flap{
+    transform:rotateX(180deg);
+}
+
+/* MEKTUP */
+.letter{
+    display:none;
+    font-size:22px;
+    line-height:1.8;
+    max-width:280px;
+    white-space:pre-line;
+}
+
+/* FADE HARF */
+.fade-char{
+    opacity:0;
+    animation:fadeIn .5s forwards;
+}
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* İMLEÇ */
+.cursor{
+    display:inline-block;
+    width:2px;
+    background:#444;
+    animation:blink 1s infinite;
+    margin-left:3px;
+}
+@keyframes blink{
+    0%,50%,100%{opacity:1;}
+    25%,75%{opacity:0;}
+}
+
+/* NABIZ ATAN KALP */
+.end-heart{
+    display:none;
+    font-size:42px;
+    margin-top:22px;
+    animation:heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat{
+    0%{transform:scale(1);}
+    25%{transform:scale(1.15);}
+    40%{transform:scale(1);}
+    60%{transform:scale(1.12);}
+    100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- UÇAN KALPLER -->
+<span class="floating" style="left:15%;animation-duration:22s;">❤️</span>
+<span class="floating" style="left:35%;animation-duration:26s;">❤️</span>
+<span class="floating" style="left:55%;animation-duration:24s;">❤️</span>
+<span class="floating" style="left:75%;animation-duration:28s;">❤️</span>
+
+<div class="container" onclick="openEnvelope()">
+
+<div id="before">
+    <div class="title">Sana Bir Mektup Var</div>
+    <div class="heart">❤️</div>
+    <div class="name">İrem</div>
+
+    <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="body"></div>
+    </div>
+
+    <div class="hint">Açmak için zarfa tıkla…</div>
+</div>
+
+<div class="letter" id="letter">
+    <span id="text"></span><span class="cursor"></span>
+    <div class="end-heart" id="endHeart">❤️</div>
+</div>
+
+</div>
+
+<script>
+const message = `Sevgili irem:
+Bu akşamki tartışma yüzünden özür dilerim.
+Ben senin yanlış yapmandan endişelenmemiştim elbiseden dolayıda bi endişem yoktu sana yakışacağına emindim neden onları söyledim bilmiyorum “düşündüğümden daha iyi olmuş” dediğimde düşündüğüm şeylerden yanlış bahsettim. dediğin doğru kendimle çeliştim ama her iki çelişme durumunda da seni düşündüm yaptığım hataydı farkındayım ve zaten bu hatalar yüzünden hep mağdur düşüyorum. Elimde olan bi durum değil gibi, bu yüzdende beni affetmeni beklemiyorum, sana iyi gelmek isterken daha da kötü hissettirdim ama bilerek değildi. Böyle biri olmama ne sebep oldu bilmiyorum kararları net sözü tek biriydim ama son zamanlarda kendimden şüphe duyuyorum. Bu durumdayken sana da iyi gelemiyorum sanırım, bu vazgeçtiğimin haberi değil bu sadece bir adım geriye attığımı söylemenin bi yolu ben hala burda olacağım ama daha fazla yaklaşamayacağım çünkü bu haldeyken yaklaşırsam sana iyi hissettirmeyebilirim. Yaptıklarımdan dediklerimden utandım mesajlara baktığımda bunları ben mi dedim dedirtti resmen. Fotoğrafların silindi için rahat olsun elbisende çok güzel hayırlı olsun güle güle giy inşallah. Yine herşey söz verdiğim gibi sadece biraz geride durmam gerektiğini düşünüyorum halen bi konuda konuşmak yada yardım almak istersen burdayım. Hala seni seviyorum ve saygını koruyacağım. Ben iyi değilim sebebini bulup çözeceğim ama biraz zamana ihtiyacım olabilir. Karanlık biyerde gibiyim yeni olmadı ama yeni etkisini gösteriyor. Tekrar özür dilerim sana bunu yaşatmak istememiştim. Kendine iyi bak görüşmek dileğiyle, goodbyy… ♾️♥️`;
+
+let index = 0;
+let opened = false;
+
+function typeText(){
+    if(index < message.length){
+        const char = message.charAt(index);
+        const span = document.createElement("span");
+        span.textContent = char;
+        span.className = "fade-char";
+        document.getElementById("text").appendChild(span);
+        index++;
+
+        if(char === "\n"){
+            setTimeout(typeText, 600);
+        } else {
+            setTimeout(typeText, 100);
+        }
+    } else {
+        document.getElementById("endHeart").style.display = "block";
+    }
+}
+
+function openEnvelope(){
+    if(opened) return;
+    opened = true;
+    document.getElementById("envelope").classList.add("open");
+
+    setTimeout(()=>{
+        document.getElementById("before").style.display="none";
+        document.getElementById("letter").style.display="block";
+        typeText();
+    },900);
+}
+</script>
+
+</body>
+</html>
